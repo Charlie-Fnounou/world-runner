@@ -1,0 +1,54 @@
+# Builds the Fresh Lovers site as static files and uploads them to Bluehost (public_html) by FTPS.
+# Needs three repository secrets: BLUEHOST_FTP_SERVER, BLUEHOST_FTP_USER, BLUEHOST_FTP_PASSWORD.
+name: Deploy Fresh Lovers to Bluehost
+
+on:
+  push:
+    branches: [main, claude/fresh-lovers-panama-site-6283ga]
+    paths: ["fresh-lovers/**", ".github/workflows/deploy-fresh-lovers-bluehost.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-fresh-lovers-bluehost
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: fresh-lovers
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: fresh-lovers/package-lock.json
+
+      - run: npm ci
+      - run: npm run build:static
+
+      - name: Check FTP secrets
+        id: secrets
+        env:
+          SERVER: ${{ secrets.BLUEHOST_FTP_SERVER }}
+        run: |
+          if [ -z "$SERVER" ]; then
+            echo "Bluehost FTP secrets are not set yet; built the site but skipped the upload."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload to Bluehost
+        if: steps.secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.BLUEHOST_FTP_SERVER }}
+          username: ${{ secrets.BLUEHOST_FTP_USER }}
+          password: ${{ secrets.BLUEHOST_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./fresh-lovers/out/
+          server-dir: ./
