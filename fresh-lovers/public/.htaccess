@@ -20,7 +20,7 @@ RewriteRule ^productos/yogurt-pouches-ninos/?$ /productos/yogurt-en-pouch/?v=8 [
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), browsing-topics=()"
   <FilesMatch "\.(webp|jpg|png|svg|woff2|mp4)$">
-    Header set Cache-Control "public, max-age=2592000"
+    Header set Cache-Control "public, max-age=3600"
   </FilesMatch>
   <FilesMatch "\.(js|css)$">
     Header set Cache-Control "public, max-age=31536000, immutable"

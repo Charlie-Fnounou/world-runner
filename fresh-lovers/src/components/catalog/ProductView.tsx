@@ -135,12 +135,18 @@ export function ProductView({ product: p, category, start = 0 }: Props & { start
             <dt className="font-semibold">Presentación</dt>
             <dd className="text-right">{p.sizes.join(" · ")}</dd>
           </div>
-          {p.highlights?.map((h) => (
-            <div key={h} className="flex justify-between gap-6 border-b border-ink/20 py-3">
+          {p.highlights?.length ? (
+            <div className="flex justify-between gap-6 border-b border-ink/20 py-3">
               <dt className="font-semibold">Destacado</dt>
-              <dd className="text-right">{h}</dd>
+              <dd className="text-right">
+                {p.highlights.map((h) => (
+                  <span key={h} className="block">
+                    {h}
+                  </span>
+                ))}
+              </dd>
             </div>
-          ))}
+          ) : null}
           {v.note && (
             <div className="flex justify-between gap-6 border-b border-ink/20 py-3">
               <dt className="font-semibold">{v.name}</dt>
