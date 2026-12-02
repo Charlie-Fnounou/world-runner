@@ -8,3 +8,5 @@ export default function robots(): MetadataRoute.Robots {
     host: site.url,
   };
 }
+
+export const dynamic = "force-static";

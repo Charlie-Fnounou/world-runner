@@ -1,10 +1,19 @@
 import type { NextConfig } from "next";
 
+// STATIC_EXPORT=1 builds plain HTML files into out/ for shared hosting (Bluehost).
+// Headers and redirects for that build live in public/.htaccess instead.
+const isStatic = process.env.STATIC_EXPORT === "1";
+
 const nextConfig: NextConfig = {
   // This app lives inside another repo — pin the workspace root to this folder.
   turbopack: { root: __dirname },
-  images: { formats: ["image/avif", "image/webp"] },
-  async headers() {
+  ...(isStatic
+    ? { output: "export" as const, trailingSlash: true, images: { unoptimized: true } }
+    : { images: { formats: ["image/avif" as const, "image/webp" as const] } }),
+};
+
+if (!isStatic) {
+  nextConfig.headers = async () => {
     return [
       {
         source: "/(.*)",
@@ -16,11 +25,11 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
-  },
-  async redirects() {
-    // the kids pouches were merged into Yogurt en Pouch (variants 8+)
-    return [{ source: "/productos/yogurt-pouches-ninos", destination: "/productos/yogurt-en-pouch?v=8", permanent: true }];
-  },
-};
+  };
+  // the kids pouches were merged into Yogurt en Pouch (variants 8+)
+  nextConfig.redirects = async () => [
+    { source: "/productos/yogurt-pouches-ninos", destination: "/productos/yogurt-en-pouch?v=8", permanent: true },
+  ];
+}
 
 export default nextConfig;
