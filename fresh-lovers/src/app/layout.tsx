@@ -23,11 +23,11 @@ const sans = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Fresh Lovers Panamá — Yogurt, quesos, labne, arepas y café",
+    default: "Fresh Lovers Panamá — Yogurt, quesos, labneh, arepas y café",
     template: "%s · Fresh Lovers Panamá",
   },
   description:
-    "Yogurt griego, quesos frescos, labne, arepas, granola y café artesanal. Productos kosher bajo supervisión de Shevet Ahim.",
+    "Yogurt griego, quesos frescos, labneh, arepas, granola y café artesanal. Productos kosher bajo supervisión de Shevet Ahim.",
   applicationName: "Fresh Lovers",
   keywords: ["Fresh Lovers", "yogurt griego Panamá", "labne", "quesos frescos", "arepas", "kosher Panamá", "Jalav Israel"],
   alternates: { canonical: "/" },

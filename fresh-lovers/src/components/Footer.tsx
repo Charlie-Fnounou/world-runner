@@ -8,7 +8,7 @@ export function Footer() {
       <div className="gutter grid gap-12 pb-10 pt-20 md:grid-cols-12 md:pt-28">
         <div className="md:col-span-5">
           <p className="font-display max-w-md text-3xl leading-tight md:text-4xl">
-            Yogurt, quesos, labne y arepas. <em>Calidad y sabor.</em>
+            Yogurt, quesos, labneh y arepas. <em>Calidad y sabor.</em>
           </p>
         </div>
         <nav aria-label="Categorías" className="md:col-span-3">

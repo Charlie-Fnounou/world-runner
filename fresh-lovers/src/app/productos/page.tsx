@@ -8,7 +8,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "Productos",
   description:
-    "Catálogo Fresh Lovers: yogurt griego, yogurt en pouch, quesos frescos, labne, arepas, granola, café artesanal, aceitunas, sopas, fruta seca y harinas.",
+    "Catálogo Fresh Lovers: yogurt griego, yogurt en pouch, quesos frescos, labneh, arepas, granola, café artesanal, aceitunas, sopas, fruta seca y harinas.",
   alternates: { canonical: "/productos" },
 };
 

@@ -46,7 +46,7 @@ function Labne() {
             </p>
             <ul className="mt-6 space-y-1 text-[0.98rem] opacity-85">
               <li>300 g · Kosher</li>
-              <li>También: Labne con Chips, Ricotta, Dip de Aceitunas</li>
+              <li>También: Labneh con Chips, Ricotta, Dip de Aceitunas</li>
             </ul>
             <Link href="/productos?c=labne-dips" className="group mt-8 inline-flex items-center gap-2 border-b border-white/50 pb-1 text-[0.98rem]">
               Ver Labneh & Dips

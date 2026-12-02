@@ -148,7 +148,7 @@ export function CatalogBrowser({ initialC = null, initialL = null }: { initialC?
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Buscar: labne, fresa, yuca…"
+              placeholder="Buscar: labneh, fresa, yuca…"
               className="h-11 w-full rounded-full border border-ink/20 bg-transparent px-5 text-[0.95rem] placeholder:text-ink/60 focus:border-ink focus:outline-none"
             />
           </label>

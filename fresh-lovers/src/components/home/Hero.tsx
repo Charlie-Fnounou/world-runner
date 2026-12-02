@@ -92,7 +92,7 @@ export function Hero() {
 
       {/* the wordmark reads in full the moment the page opens */}
       <motion.h1 style={{ x: typeX }} className="font-display relative z-10 mt-2 select-none text-center text-ink md:mt-1">
-        <span className="sr-only">Fresh Lovers Panamá — yogurt, quesos, labne, arepas y café</span>
+        <span className="sr-only">Fresh Lovers Panamá — yogurt, quesos, labneh, arepas y café</span>
         <span aria-hidden="true" className="flex flex-wrap items-baseline justify-center gap-x-[4vw] md:gap-x-[2.5vw] leading-[0.85]">
           <span className="block overflow-hidden">
             <motion.span
