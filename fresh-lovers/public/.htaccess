@@ -1,0 +1,32 @@
+# Fresh Lovers static site on Apache (Bluehost)
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+<Files "opengraph-image">
+  ForceType image/png
+</Files>
+
+RewriteEngine On
+# https + no www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://freshloverspty.com%{REQUEST_URI} [L,R=301]
+# old product merged into Yogurt en Pouch
+RewriteRule ^productos/yogurt-pouches-ninos/?$ /productos/yogurt-en-pouch/?v=8 [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+  # pages: always check for a new version
+  <FilesMatch "\.(html|txt|xml|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|png|svg|woff2|mp4)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "\.(js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
