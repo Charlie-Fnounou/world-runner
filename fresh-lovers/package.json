@@ -10,6 +10,7 @@
     "build:static": "STATIC_EXPORT=1 next build"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lenis": "^1.3.26",
     "motion": "^13.4.6",
     "next": "^16.4.6",
