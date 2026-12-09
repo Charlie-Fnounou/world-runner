@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Oswald, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import { Header } from "@/components/Header";
@@ -8,9 +8,10 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { Footer } from "@/components/Footer";
 import { Providers } from "@/components/Providers";
 
-const display = Bodoni_Moda({
+// condensed sans like the "FRESH" lettering in the logo
+const display = Oswald({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500"],
   variable: "--font-display",
   display: "swap",
 });
