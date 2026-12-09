@@ -33,7 +33,7 @@ export function Reveal({
 /** Line mask reveal for display type. */
 export function MaskLine({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
   return (
-    <span className={`block overflow-hidden pb-[0.08em] ${className ?? ""}`}>
+    <span className={`block overflow-hidden py-[0.08em] ${className ?? ""}`}>
       <motion.span
         className="block"
         initial={{ y: "105%" }}

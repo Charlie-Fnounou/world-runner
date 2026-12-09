@@ -64,6 +64,11 @@ body {
   font-weight: 400;
   letter-spacing: 0.01em;
 }
+/* Oswald is tall: tighter than 1.05 clips caps and accents (Ó, É) */
+.font-display,
+.font-display * {
+  line-height: 1.05;
+}
 /* Oswald has no italic: the emphasised word is set lighter instead */
 .font-display em,
 .font-display i,

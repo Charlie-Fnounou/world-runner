@@ -48,7 +48,7 @@ export function Footer() {
       {/* oversized wordmark, cropped by the page edge */}
       <div aria-hidden="true" className="pointer-events-none select-none">
         <p className="font-display gutter whitespace-nowrap text-[17.5vw] leading-[0.78] tracking-[-0.02em] text-paper">
-          Fresh <em className="text-paper/90">lovers</em>
+          FRESH <em className="text-paper/90">lovers</em>
         </p>
       </div>
 

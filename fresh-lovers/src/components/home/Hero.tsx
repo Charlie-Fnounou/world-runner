@@ -94,19 +94,19 @@ export function Hero() {
       <motion.h1 style={{ x: typeX }} className="font-display relative z-10 mt-2 select-none text-center text-ink md:mt-1">
         <span className="sr-only">Fresh Lovers Panamá — yogurt, quesos, labneh, arepas y café</span>
         <span aria-hidden="true" className="flex flex-wrap items-baseline justify-center gap-x-[4vw] md:gap-x-[2.5vw] leading-[0.85]">
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden py-[0.06em]">
             <motion.span
               className="block text-[24vw] tracking-[-0.03em] md:text-[12.5vw]"
               initial={{ y: "100%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 1.1, delay: 0.1, ease: EASE }}
             >
-              Fresh
+              FRESH
             </motion.span>
           </span>
-          <span className="block overflow-hidden">
+          <span className="block overflow-hidden py-[0.06em]">
             <motion.em
-              className="block pb-[0.06em] text-[24vw] tracking-[-0.03em] md:text-[12.5vw]"
+              className="block text-[24vw] tracking-[-0.03em] md:text-[12.5vw]"
               initial={{ y: "100%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 1.1, delay: 0.2, ease: EASE }}
